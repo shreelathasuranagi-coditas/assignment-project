@@ -1,0 +1,1040 @@
+<title>Dabba Screens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* ============================================================
+     Dabba — mock screens
+     Tokens and components from the Dabba design system.
+     ============================================================ */
+
+  :root {
+    --surface-page:#eef2f1; --surface-card:#ffffff; --surface-sunken:#e3e9e8;
+    --surface-inset:#f6f8f8; --ink:#15201f; --ink-muted:#53625f; --ink-subtle:#7b8a87;
+    --ink-inverse:#f4f8f7; --line:#d3dbda; --line-strong:#aab7b5;
+    --accent:#0d5c63; --accent-hover:#0a4a50; --accent-soft:#dcebec; --accent-ink:#073c41;
+    --status-good:#1d7a4c; --status-good-soft:#e0f1e7;
+    --status-warn:#8f5a00; --status-warn-soft:#faeed6;
+    --status-critical:#a92f22; --status-critical-soft:#fae5e2;
+    --status-neutral:#4c5a74; --status-neutral-soft:#e6eaf1;
+    --allergen:#7a2f6b; --allergen-soft:#f4e4f0; --focus-ring:#0d5c63;
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+    --space-5:24px; --space-6:32px; --space-8:48px;
+    --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-pill:999px;
+    --shadow-card:0 1px 2px rgba(21,32,31,.06);
+    --shadow-raised:0 6px 18px rgba(21,32,31,.12);
+    --font-display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+    --font-sans:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+    --font-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --surface-page:#101617; --surface-card:#1a2224; --surface-sunken:#0b1011;
+      --surface-inset:#222b2d; --ink:#eaf0ef; --ink-muted:#9aaaa8; --ink-subtle:#6f7f7d;
+      --ink-inverse:#0b1011; --line:#2c3639; --line-strong:#405052;
+      --accent:#63c3c9; --accent-hover:#8ad6da; --accent-soft:#15383b; --accent-ink:#a6dde1;
+      --status-good:#52c48c; --status-good-soft:#142e22;
+      --status-warn:#e8ad3d; --status-warn-soft:#33270d;
+      --status-critical:#f4796a; --status-critical-soft:#361512;
+      --status-neutral:#a3b2cc; --status-neutral-soft:#1b2231;
+      --allergen:#dd9ccf; --allergen-soft:#2e1429; --focus-ring:#8ad6da;
+      --shadow-card:0 1px 2px rgba(0,0,0,.4); --shadow-raised:0 6px 18px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"] {
+    --surface-page:#101617; --surface-card:#1a2224; --surface-sunken:#0b1011;
+    --surface-inset:#222b2d; --ink:#eaf0ef; --ink-muted:#9aaaa8; --ink-subtle:#6f7f7d;
+    --ink-inverse:#0b1011; --line:#2c3639; --line-strong:#405052;
+    --accent:#63c3c9; --accent-hover:#8ad6da; --accent-soft:#15383b; --accent-ink:#a6dde1;
+    --status-good:#52c48c; --status-good-soft:#142e22;
+    --status-warn:#e8ad3d; --status-warn-soft:#33270d;
+    --status-critical:#f4796a; --status-critical-soft:#361512;
+    --status-neutral:#a3b2cc; --status-neutral-soft:#1b2231;
+    --allergen:#dd9ccf; --allergen-soft:#2e1429; --focus-ring:#8ad6da;
+    --shadow-card:0 1px 2px rgba(0,0,0,.4); --shadow-raised:0 6px 18px rgba(0,0,0,.55);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--surface-page); color: var(--ink);
+    font-family: var(--font-sans); font-size: 15px; line-height: 22px;
+  }
+  :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+  /* ---------- design-system components ---------- */
+  .db-display{font-family:var(--font-display);font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+  .db-label{font-size:11px;line-height:14px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-muted)}
+  .db-small{font-size:13px;line-height:19px}
+  .db-muted{color:var(--ink-muted)}
+  .db-figure{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums}
+  .db-stamp{font-family:var(--font-mono);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums;color:var(--ink-muted)}
+
+  .db-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);
+    font-family:var(--font-sans);font-size:14px;font-weight:600;line-height:20px;
+    padding:9px var(--space-4);border-radius:var(--radius-md);border:1px solid transparent;
+    background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap;
+    transition:background-color 120ms ease,border-color 120ms ease}
+  .db-btn--primary{background:var(--accent);color:var(--ink-inverse)}
+  .db-btn--primary:hover{background:var(--accent-hover)}
+  .db-btn--secondary{background:var(--surface-card);color:var(--ink);border-color:var(--line-strong)}
+  .db-btn--secondary:hover{background:var(--surface-inset)}
+  .db-btn--ghost{color:var(--accent-ink)}
+  .db-btn--ghost:hover{background:var(--accent-soft)}
+  .db-btn--danger{background:var(--status-critical);color:var(--ink-inverse)}
+  .db-btn--sm{font-size:13px;padding:5px var(--space-3)}
+  .db-btn--block{width:100%}
+  .db-btn--tall{padding:15px var(--space-5);font-size:16px}
+  .db-btn[disabled]{opacity:.45;cursor:not-allowed}
+
+  .db-badge{display:inline-flex;align-items:center;gap:var(--space-1);font-size:12px;font-weight:600;
+    line-height:16px;padding:3px var(--space-2);border-radius:var(--radius-sm);
+    background:var(--status-neutral-soft);color:var(--status-neutral);white-space:nowrap}
+  .db-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+  .db-badge--good{background:var(--status-good-soft);color:var(--status-good)}
+  .db-badge--warn{background:var(--status-warn-soft);color:var(--status-warn)}
+  .db-badge--critical{background:var(--status-critical-soft);color:var(--status-critical)}
+  .db-badge--pending{background:var(--status-warn-soft);color:var(--status-warn);border:1px dashed currentColor}
+  .db-badge--pending::before{animation:db-pulse 1.6s ease-in-out infinite}
+  @keyframes db-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  @media (prefers-reduced-motion: reduce){.db-badge--pending::before{animation:none}}
+
+  .db-chip{display:inline-flex;align-items:center;gap:var(--space-1);font-size:12px;line-height:16px;
+    font-weight:500;padding:3px var(--space-2);border-radius:var(--radius-pill);
+    background:var(--surface-inset);color:var(--ink-muted);border:1px solid var(--line)}
+  .db-chip--diet{background:var(--status-good-soft);color:var(--status-good);border-color:transparent}
+  .db-chip--allergen{background:var(--allergen-soft);color:var(--allergen);border-color:transparent;font-weight:600}
+  .db-chip--allergen::before{content:"no";font-size:10px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+
+  .db-card{background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-card);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+  .db-card__head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3)}
+  .db-card--alert{border-left:3px solid var(--status-critical)}
+  .db-card--attention{border-left:3px solid var(--status-warn)}
+
+  .db-stat{display:flex;flex-direction:column;gap:var(--space-1)}
+  .db-stat__value{font-family:var(--font-mono);font-size:28px;line-height:32px;font-weight:500;font-variant-numeric:tabular-nums}
+  .db-stat__value--good{color:var(--status-good)}
+  .db-stat__value--warn{color:var(--status-warn)}
+  .db-stat__value--critical{color:var(--status-critical)}
+  .db-stat__note{font-size:13px;line-height:18px;color:var(--ink-muted)}
+
+  .db-banner{display:flex;gap:var(--space-3);padding:var(--space-3) var(--space-4);
+    border-radius:var(--radius-md);font-size:14px;line-height:20px;
+    background:var(--status-neutral-soft);color:var(--ink);border:1px solid transparent}
+  .db-banner__icon{font-size:16px;line-height:20px;flex:none}
+  .db-banner__body{display:flex;flex-direction:column;gap:var(--space-1)}
+  .db-banner__title{font-weight:600}
+  .db-banner--warn{background:var(--status-warn-soft);border-color:var(--status-warn)}
+  .db-banner--critical{background:var(--status-critical-soft);border-color:var(--status-critical)}
+  .db-banner--good{background:var(--status-good-soft)}
+  .db-banner--info{background:var(--accent-soft)}
+
+  .db-field{display:flex;flex-direction:column;gap:var(--space-2)}
+  .db-field__label{font-size:13px;font-weight:600}
+  .db-field__help{font-size:13px;color:var(--ink-muted)}
+  .db-field__control{font-family:var(--font-sans);font-size:15px;line-height:22px;color:var(--ink);
+    background:var(--surface-inset);border:1px solid var(--line-strong);border-radius:var(--radius-md);
+    padding:9px var(--space-3);width:100%}
+  .db-choice{display:flex;gap:var(--space-3);flex-wrap:wrap}
+  .db-choice__opt{flex:1 1 190px;display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-3);
+    border:1px solid var(--line-strong);border-radius:var(--radius-md);background:var(--surface-card);cursor:pointer}
+  .db-choice__opt[data-selected="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .db-choice__opt strong{display:block;font-size:14px}
+  .db-choice__opt span span{font-size:13px;color:var(--ink-muted)}
+
+  .db-table-wrap{overflow-x:auto;border-radius:var(--radius-lg);border:1px solid var(--line);background:var(--surface-card)}
+  .db-table{width:100%;border-collapse:collapse;font-size:14px}
+  .db-table th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--ink-muted);background:var(--surface-sunken);padding:var(--space-2) var(--space-3);
+    border-bottom:1px solid var(--line);white-space:nowrap}
+  .db-table td{padding:var(--space-3);border-bottom:1px solid var(--line);vertical-align:top}
+  .db-table tr:last-child td{border-bottom:0}
+  .db-table .db-num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .db-table th.db-num{text-align:right}
+  .db-table tbody tr[data-flag="critical"]{background:var(--status-critical-soft)}
+  .db-table tbody tr[data-flag="warn"]{background:var(--status-warn-soft)}
+
+  .db-evidence{background:var(--surface-inset);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:var(--space-3);display:grid;grid-template-columns:auto 1fr;gap:var(--space-1) var(--space-4);
+    font-family:var(--font-mono);font-size:12px;line-height:18px;font-variant-numeric:tabular-nums;margin:0}
+  .db-evidence dt{color:var(--ink-muted)}
+  .db-evidence dd{margin:0}
+  .db-evidence dd[data-breach="true"]{color:var(--status-critical);font-weight:500}
+
+  .db-clock{display:inline-flex;align-items:center;gap:var(--space-2);font-family:var(--font-mono);
+    font-size:13px;font-variant-numeric:tabular-nums;padding:5px var(--space-3);border-radius:var(--radius-pill);
+    background:var(--status-warn-soft);color:var(--status-warn);border:1px solid currentColor}
+  .db-clock__dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+  .db-roles{display:inline-flex;gap:var(--space-1);padding:var(--space-1);background:var(--surface-sunken);border-radius:var(--radius-pill)}
+  .db-roles__tab{font-family:var(--font-sans);font-size:13px;font-weight:600;line-height:18px;
+    padding:5px var(--space-3);border-radius:var(--radius-pill);border:0;background:transparent;
+    color:var(--ink-muted);cursor:pointer}
+  .db-roles__tab[aria-pressed="true"]{background:var(--accent);color:var(--ink-inverse)}
+
+  /* ---------- page chrome ---------- */
+  .topbar{position:sticky;top:0;z-index:20;background:var(--surface-card);border-bottom:1px solid var(--line)}
+  .topbar__in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;
+    justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
+  .wordmark{font-family:var(--font-display);font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .page{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:28px 64px;
+    display:flex;flex-direction:column;gap:var(--space-6)}
+
+  .intro{display:flex;flex-direction:column;gap:var(--space-3);max-width:68ch}
+  .intro h1{font-family:var(--font-display);font-size:34px;line-height:38px;font-weight:700;
+    letter-spacing:-.03em;margin:0;text-wrap:balance}
+
+  /* an artboard = one screen, with the spec note that justifies it */
+  .board{display:flex;flex-direction:column;gap:var(--space-3)}
+  .board__head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
+  .board__title{font-family:var(--font-display);font-size:19px;font-weight:600;margin:0}
+  .board__ids{font-family:var(--font-mono);font-size:11px;color:var(--ink-subtle);letter-spacing:.02em}
+  .board__note{font-size:13px;line-height:19px;color:var(--ink-muted);max-width:76ch;margin:0}
+  .frame{background:var(--surface-page);border:1px solid var(--line-strong);border-radius:var(--radius-lg);
+    padding:var(--space-4);overflow:hidden}
+  .frame--phone{max-width:390px;width:100%}
+  .frame__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);
+    padding-bottom:var(--space-3);margin-bottom:var(--space-4);border-bottom:1px solid var(--line)}
+  .frame__crumb{font-family:var(--font-mono);font-size:11px;color:var(--ink-subtle)}
+
+  .stack{display:flex;flex-direction:column;gap:var(--space-4)}
+  .row{display:flex;gap:var(--space-3);flex-wrap:wrap}
+  .row--between{justify-content:space-between;align-items:center}
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-4)}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--space-3)}
+  .roleview[hidden]{display:none!important}
+  .role-head{display:flex;flex-direction:column;gap:var(--space-2);
+    border-left:3px solid var(--accent);padding-left:var(--space-4)}
+  .role-head h2{font-family:var(--font-display);font-size:24px;font-weight:600;letter-spacing:-.02em;margin:0}
+  .role-head p{margin:0;color:var(--ink-muted);font-size:14px;max-width:70ch}
+  hr.sep{border:0;border-top:1px solid var(--line);margin:0}
+  .legend{display:flex;gap:var(--space-4);flex-wrap:wrap;font-size:13px;color:var(--ink-muted)}
+</style>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <span class="wordmark">dabba</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="db-clock"><span class="db-clock__dot"></span>demo clock · Wed 17 Dec, 11:48</span>
+      <div class="db-roles" role="group" aria-label="Role view">
+        <button class="db-roles__tab" type="button" data-role="customer" aria-pressed="true">Customer</button>
+        <button class="db-roles__tab" type="button" data-role="cook" aria-pressed="false">Cook</button>
+        <button class="db-roles__tab" type="button" data-role="rider" aria-pressed="false">Rider</button>
+        <button class="db-roles__tab" type="button" data-role="ops" aria-pressed="false">Ops</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="intro">
+    <h1>Twelve screens, four roles, one working day</h1>
+    <p class="db-muted">Mock screens for the Dabba vertical slice, built from the Dabba design system. Every screen renders the real
+      API response shape from <code style="font-family:var(--font-mono);font-size:13px">designs/api-contract.md</code>, with the
+      seeded demo data: four cooks across Koramangala and Whitefield, a peanut-allergic customer, a Jain eater, and a
+      three-eater flatmate account. Switch roles above.</p>
+    <div class="legend">
+      <span><span class="db-badge db-badge--good">Delivered</span> finished well</span>
+      <span><span class="db-badge db-badge--warn">Forfeited</span> acts if nobody does</span>
+      <span><span class="db-badge db-badge--critical">Overdue</span> already wrong</span>
+      <span><span class="db-chip db-chip--allergen">peanut</span> never a severity</span>
+    </div>
+  </section>
+
+  <!-- ============================ CUSTOMER ============================ -->
+  <div class="roleview" id="view-customer">
+    <div class="stack" style="gap:var(--space-6)">
+
+      <div class="role-head">
+        <h2>Customer</h2>
+        <p>Anil Rao, Koramangala. Two eaters on the account: himself, and Priya, who is Jain and allergic to peanuts.
+          Every meal must satisfy the union of both.</p>
+      </div>
+
+      <!-- 1. discovery -->
+      <section class="board">
+        <div class="board__head">
+          <h3 class="board__title">1 · Find a cook</h3>
+          <span class="board__ids">SB-01 · SB-03 · POL-15</span>
+        </div>
+        <p class="board__note">Unsafe cooks are absent, not greyed out — a greyed-out card is still an offer. The excluded
+          count is stated, because a customer who cannot see why their list is short will call support.</p>
+        <div class="frame">
+          <div class="frame__bar">
+            <span class="db-label">Cooks serving Koramangala</span>
+            <span class="frame__crumb">GET /customers/2/matches</span>
+          </div>
+          <div class="stack">
+            <div class="db-banner db-banner--info">
+              <span class="db-banner__icon" aria-hidden="true">i</span>
+              <div class="db-banner__body">
+                <span class="db-banner__title">Filtered for your 2 eaters</span>
+                <span>Showing cooks whose meals are Jain and peanut-free every working day. 2 cooks are hidden for that reason.</span>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="db-card">
+                <div class="db-card__head">
+                  <div>
+                    <div class="db-display" style="font-size:18px">Latha's Kitchen</div>
+                    <div class="db-small db-muted">Koramangala · 1.2 km</div>
+                  </div>
+                  <span class="db-badge db-badge--good">Safe for both</span>
+                </div>
+                <div class="db-small">Mon–Fri: dal, rice, 2 roti, seasonal sabzi</div>
+                <div class="row" style="gap:6px">
+                  <span class="db-chip db-chip--diet">Veg</span>
+                  <span class="db-chip db-chip--diet">Jain</span>
+                  <span class="db-chip db-chip--allergen">peanut</span>
+                </div>
+                <div class="row row--between">
+                  <span class="db-figure" style="font-size:18px">₹100<span class="db-small db-muted"> / meal</span></span>
+                  <button class="db-btn db-btn--primary db-btn--sm" type="button">Subscribe</button>
+                </div>
+              </div>
+              <div class="db-card">
+                <div class="db-card__head">
+                  <div>
+                    <div class="db-display" style="font-size:18px">Sushma's Tiffins</div>
+                    <div class="db-small db-muted">Koramangala · 2.4 km</div>
+                  </div>
+                  <span class="db-badge db-badge--good">Safe for both</span>
+                </div>
+                <div class="db-small">Mon–Fri: rotating North Indian thali</div>
+                <div class="row" style="gap:6px">
+                  <span class="db-chip db-chip--diet">Veg</span>
+                  <span class="db-chip db-chip--diet">Jain</span>
+                  <span class="db-chip db-chip--allergen">peanut</span>
+                </div>
+                <div class="row row--between">
+                  <span class="db-figure" style="font-size:18px">₹120<span class="db-small db-muted"> / meal</span></span>
+                  <button class="db-btn db-btn--secondary db-btn--sm" type="button">Subscribe</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. subscribe -->
+      <section class="board">
+        <div class="board__head">
+          <h3 class="board__title">2 · Subscribe for a month</h3>
+          <span class="board__ids">SB-04 · SB-05 · POL-10 · POL-13 · LG-04</span>
+        </div>
+        <p class="board__note">The working-day count is shown with its arithmetic, including the holiday that is not charged.
+          The price is locked at purchase — a later price change by the cook does not touch this month.</p>
+        <div class="frame">
+          <div class="frame__bar">
+            <span class="db-label">Latha's Kitchen · January</span>
+            <span class="frame__crumb">POST /subscriptions</span>
+          </div>
+          <div class="grid-2">
+            <div class="stack">
+              <div class="db-field">
+                <span class="db-field__label">Eaters on this subscription</span>
+                <div class="row" style="gap:6px">
+                  <span class="db-chip">Anil · veg</span>
+                  <span class="db-chip">Priya · Jain, no peanut</span>
+                </div>
+                <span class="db-field__help">2 portions a day. Both portions count against Latha's daily capacity.</span>
+              </div>
+              <div class="db-field">
+                <label class="db-field__label" for="sub-addr">Deliver to</label>
+                <input class="db-field__control" id="sub-addr" type="text" value="4th Floor, Prestige Tower, Koramangala">
+                <span class="db-field__help">Delivered between 12:00 and 13:00, every working day.</span>
+              </div>
+            </div>
+            <div class="db-card">
+              <div class="db-label">What you are paying for</div>
+              <div class="db-table-wrap" style="border:0">
+                <table class="db-table">
+                  <tbody>
+                    <tr><td>Working days in January</td><td class="db-num">21</td></tr>
+                    <tr><td>Republic Day, 26 Jan — not charged</td><td class="db-num">−1</td></tr>
+                    <tr><td>Price locked at</td><td class="db-num">₹100.00</td></tr>
+                    <tr><td>Portions a day</td><td class="db-num">2</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="row row--between">
+                <span class="db-label">Total, paid now</span>
+                <span class="db-figure" style="font-size:24px">₹4,000.00</span>
+              </div>
+              <button class="db-btn db-btn--primary db-btn--block" type="button">Pay ₹4,000 and start 1 Jan</button>
+              <span class="db-small db-muted">Held as advance. Released meal by meal, as you eat them.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. skip -->
+      <section class="board">
+        <div class="board__head">
+          <h3 class="board__title">3 · Skip, pause or redirect</h3>
+          <span class="board__ids">SK-01…SK-05 · POL-04 · POL-09</span>
+        </div>
+        <p class="board__note">The cutoff is 20:00 the evening before, applied to each day separately. The consequence is
+          stated above the confirm button, never in a toast after it — try the two dates.</p>
+        <div class="frame">
+          <div class="frame__bar">
+            <span class="db-label">Pause 17–21 December</span>
+            <span class="frame__crumb">POST /subscriptions/8/adjustments/preview</span>
+          </div>
+          <div class="stack">
+            <div class="db-table-wrap">
+              <table class="db-table">
+                <thead><tr><th>Day</th><th>Cutoff was</th><th>Outcome</th><th class="db-num">Amount</th></tr></thead>
+                <tbody>
+                  <tr data-flag="warn">
+                    <td>Wed 17 Dec</td><td class="db-stamp">16 Dec 20:00</td>
+                    <td><span class="db-badge db-badge--warn">Forfeited</span></td><td class="db-num">₹0.00</td>
+                  </tr>
+                  <tr data-flag="warn">
+                    <td>Thu 18 Dec</td><td class="db-stamp">17 Dec 20:00</td>
+                    <td><span class="db-badge db-badge--warn">Forfeited</span></td><td class="db-num">₹0.00</td>
+                  </tr>
+                  <tr>
+                    <td>Fri 19 Dec</td><td class="db-stamp">18 Dec 20:00</td>
+                    <td><span class="db-badge">Early skip</span></td><td class="db-num">₹200.00</td>
+                  </tr>
+                  <tr>
+                    <td class="db-muted">Sat 20 / Sun 21 Dec</td><td class="db-stamp">—</td>
+                    <td class="db-muted db-small">Not working days</td><td class="db-num db-muted">—</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="db-banner db-banner--warn">
+              <span class="db-banner__icon" aria-hidden="true">⚠</span>
+              <div class="db-banner__body">
+                <span class="db-banner__title">2 of these days are past the cutoff</span>
+                <span>Wed 17 and Thu 18 are forfeited — no refund and no extra day. Latha is still paid for them, because she has already bought the vegetables.</span>
+              </div>
+            </div>
+
+            <div class="db-field">
+              <span class="db-field__label">Fri 19 Dec is before the cutoff. How should it be handled?</span>
+              <div class="db-choice" id="skip-choice">
+                <label class="db-choice__opt" data-selected="true" for="ch-refund">
+                  <input type="radio" name="skip-outcome" id="ch-refund" checked>
+                  <span><strong>Refund ₹200</strong><span>Back to your account in 3 days</span></span>
+                </label>
+                <label class="db-choice__opt" for="ch-extra">
+                  <input type="radio" name="skip-outcome" id="ch-extra">
+                  <span><strong>One extra membership day</strong><span>Your month ends a day later</span></span>
+                </label>
+              </div>
+            </div>
+
+            <label class="row" style="gap:var(--space-2);align-items:flex-start;font-size:14px">
+              <input type="checkbox" id="ack-forfeit" style="margin-top:3px">
+              <span>I understand Wed 17 and Thu 18 are forfeited.</span>
+            </label>
+            <div class="row">
+              <button class="db-btn db-btn--primary" type="button">Confirm pause</button>
+              <button class="db-btn db-btn--secondary" type="button">Back</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. replacement -->
+      <section class="board">
+        <div class="board__head">
+          <h3 class="board__title">4 · Your cook cancelled</h3>
+          <span class="board__ids">RP-02 · RP-03 · RP-06 · POL-18</span>
+        </div>
+        <p class="board__note">The replacement is a different meal from a different cook, and it is always diet-safe — the
+          constraint outranks the guarantee. Silence until 10:30 counts as acceptance, so the deadline is stated plainly.</p>
+        <div class="frame frame--phone">
+          <div class="frame__bar">
+            <span class="db-label">Today's lunch</span>
+            <span class="frame__crumb">GET /orders/418/replacement</span>
+          </div>
+          <div class="stack">
+            <div class="db-card db-card--attention">
+              <div class="db-card__head">
+                <div class="db-label">Latha cancelled today</div>
+                <span class="db-badge db-badge--warn">Replaced</span>
+              </div>
+              <div class="db-small">Gas cylinder finished. We found you a safe kitchen.</div>
+            </div>
+            <div class="db-card">
+              <div class="db-card__head">
+                <div>
+                  <div class="db-display" style="font-size:17px">Sushma's Tiffins</div>
+                  <div class="db-small db-muted">Rajma, rice, 2 roti, salad</div>
+                </div>
+                <span class="db-badge db-badge--good">Jain · no peanut</span>
+              </div>
+              <div class="row" style="gap:6px">
+                <span class="db-chip db-chip--diet">Jain</span>
+                <span class="db-chip db-chip--allergen">peanut</span>
+              </div>
+              <div class="db-small db-muted">Same delivery window, 12:00–13:00. You pay nothing more — Sushma charges ₹120
+                and Dabba covers the ₹20 difference.</div>
+              <button class="db-btn db-btn--secondary db-btn--block" type="button">Decline this meal</button>
+              <span class="db-small db-muted" style="text-align:center">You can decline until 10:30. No reply means it's on its way.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. fault -->
+      <section class="board">
+        <div class="board__head">
+          <h3 class="board__title">5 · Report a problem</h3>
+          <span class="board__ids">FC-01 · FC-02 · FC-03 · FC-05</span>
+        </div>
+        <p class="board__note">Attribution is decided at report time from the timestamps, and the customer sees the same
+          evidence block Ops and the cook see. Nobody waits on a dispute.</p>
+        <div class="frame frame--phone">
+          <div class="frame__bar">
+            <span class="db-label">Order 412 · Wed 17 Dec</span>
+            <span class="frame__crumb">POST /orders/412/faults</span>
+          </div>
+          <div class="stack">
+            <div class="db-banner db-banner--good">
+              <span class="db-banner__icon" aria-hidden="true">✓</span>
+              <div class="db-banner__body">
+                <span class="db-banner__title">₹25 credited to your account</span>
+                <span>Your lunch was 38 minutes late. That's 25% of the meal price back, added now.</span>
+              </div>
+            </div>
+            <div class="db-card">
+              <div class="db-card__head">
+                <div class="db-label">Why this happened</div>
+                <span class="db-badge db-badge--critical">Kitchen was late</span>
+              </div>
+              <dl class="db-evidence">
+                <dt>ready by</dt><dd>11:15</dd>
+                <dt>ready at</dt><dd data-breach="true">11:40</dd>
+                <dt>deliver by</dt><dd>13:00</dd>
+                <dt>delivered</dt><dd data-breach="true">13:38</dd>
+              </dl>
+              <div class="db-small db-muted">The kitchen was ready 25 minutes late, so the delay started there. Your rider
+                is not at fault and neither are you.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============================ COOK ============================ -->
+  <div class="roleview" id="view-cook" hidden>
+    <div class="stack" style="gap:var(--space-6)">
+
+      <div class="role-head">
+        <h2>Cook</h2>
+        <p>Latha, Koramangala. Capacity 10 portions a day, by her own choice. She is standing in her kitchen with
+          her hands full, and it is 11:48.</p>
+      </div>
+
+      <section class="board">
+        <div class="board__head">
+          <h3 class="board__title">6 · Today</h3>
+          <span class="board__ids">CD-01 · CD-02 · POL-16</span>
+        </div>
+        <p class="board__note">Portions and orders are different numbers and are shown as such — she cooks 8, for 5 customers.
+          Allergens are phrased as instructions, not diagnoses. One tap marks everything ready.</p>
+        <div class="frame frame--phone">
+          <div class="frame__bar">
+            <span class="db-label">Wed 17 December</span>
+            <span class="frame__crumb">GET /cooks/3/today</span>
+          </div>
+          <div class="stack">
+            <div class="db-card db-card--attention">
+              <div class="row row--between">
+                <div class="db-stat">
+                  <div class="db-stat__value db-stat__value--warn">27</div>
+                  <div class="db-stat__note">minutes to ready-by, 11:15</div>
+                </div>
+                <div class="db-stat" style="text-align:right">
+                  <div class="db-stat__value">8</div>
+                  <div class="db-stat__note">portions · 5 orders</div>
+                </div>
+              </div>
+              <button class="db-btn db-btn--primary db-btn--tall db-btn--block" type="button">Mark all 5 ready</button>
+            </div>
+
+            <div class="db-card">
+              <div class="db-card__head">
+                <div class="db-label">Today's meal</div>
+                <span class="db-badge db-badge--good">Published</span>
+              </div>
+              <div>Dal, rice, 2 roti, seasonal sabzi</div>
+              <div class="row" style="gap:6px"><span class="db-chip db-chip--diet">Veg</span><span class="db-chip db-chip--diet">Jain</span></div>
+            </div>
+
+            <div class="db-table-wrap">
+              <table class="db-table">
+                <thead><tr><th>Order</th><th class="db-num">Portions</th><th>Leave out</th><th>Ready</th></tr></thead>
+                <tbody>
+                  <tr><td>Anil R.<div class="db-stamp">batch 7</div></td><td class="db-num">2</td>
+                      <td><span class="db-chip db-chip--allergen">peanut</span></td>
+                      <td><span class="db-badge db-badge--good">11:12</span></td></tr>
+                  <tr><td>Kavya M.<div class="db-stamp">batch 7</div></td><td class="db-num">1</td>
+                      <td class="db-muted db-small">—</td>
+                      <td><span class="db-badge db-badge--good">11:12</span></td></tr>
+                  <tr><td>Flat 302<div class="db-stamp">batch 7</div></td><td class="db-num">3</td>
+                      <td><span class="db-chip db-chip--allergen">peanut</span></td>
+                      <td><button class="db-btn db-btn--secondary db-btn--sm" type="button">Ready</button></td></tr>
+                  <tr><td>Rohit B.<div class="db-stamp">batch 7</div></td><td class="db-num">1</td>
+                      <td class="db-muted db-small">—</td>
+                      <td><button class="db-btn db-btn--secondary db-btn--sm" type="button">Ready</button></td></tr>
+                  <tr><td>Nisha P.<div class="db-stamp">batch 7</div></td><td class="db-num">1</td>
+                      <td class="db-muted db-small">—</td>
+                      <td><button class="db-btn db-btn--secondary db-btn--sm" type="button">Ready</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <button class="db-btn db-btn--danger db-btn--block" type="button">I can't cook today</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="board">
+        <div class="board__head">
+          <h3 class="board__title">7 · Menu, capacity and price</h3>
+          <span class="board__ids">CK-02 · CK-03 · CK-05 · POL-13</span>
+        </div>
+        <p class="board__note">A price change applies to new subscriptions and renewals only; the screen says so, because
+          the alternative is a cook expecting more money this month than she will get.</p>
+        <div class="frame">
+          <div class="frame__bar">
+            <span class="db-label">Latha's Kitchen</span>
+            <span class="frame__crumb">POST /cooks/3/menu</span>
+          </div>
+          <div class="grid-2">
+            <div class="stack">
+              <div class="db-card">
+                <div class="db-label">Most meals a day</div>
+                <div class="row row--between">
+                  <span class="db-figure" style="font-size:28px">10</span>
+                  <button class="db-btn db-btn--secondary db-btn--sm" type="button">Change</button>
+                </div>
+                <div class="db-small db-muted">8 taken for Wednesday. We will never send you an eleventh.</div>
+              </div>
+              <div class="db-card">
+                <div class="db-label">Price per meal</div>
+                <div class="row row--between">
+                  <span class="db-figure" style="font-size:28px">₹100</span>
+                  <button class="db-btn db-btn--secondary db-btn--sm" type="button">Change</button>
+                </div>
+                <div class="db-small db-muted">A new price starts with new subscriptions and renewals. This month's
+                  subscribers keep ₹100 until their month ends.</div>
+              </div>
+            </div>
+            <div class="db-table-wrap">
+              <table class="db-table">
+                <thead><tr><th>Day</th><th>Meal</th><th>Tags</th></tr></thead>
+                <tbody>
+                  <tr><td>Mon</td><td>Dal, rice, 2 roti, sabzi</td><td><span class="db-chip db-chip--diet">Jain</span></td></tr>
+                  <tr><td>Tue</td><td>Sambar, rice, poriyal</td><td><span class="db-chip db-chip--diet">Veg</span></td></tr>
+                  <tr><td>Wed</td><td>Dal, rice, 2 roti, sabzi</td><td><span class="db-chip db-chip--diet">Jain</span></td></tr>
+                  <tr><td>Thu</td><td>Rajma, rice, salad</td><td><span class="db-chip db-chip--diet">Jain</span></td></tr>
+                  <tr><td>Fri</td><td>Veg pulao, raita, papad</td><td><span class="db-chip db-chip--diet">Veg</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="board">
+        <div class="board__head">
+          <h3 class="board__title">8 · After cancelling the day</h3>
+          <span class="board__ids">CD-03 · RP-01 · RP-04 · RP-05</span>
+        </div>
+        <p class="board__note">The cook is told what happened to each of her customers, because she is the person who most
+          wants to know whether they are covered. She is paid nothing for a cancelled order.</p>
+        <div class="frame frame--phone">
+          <div class="frame__bar">
+            <span class="db-label">Day cancelled · gas cylinder</span>
+            <span class="frame__crumb">POST /cooks/3/cancel-day</span>
+          </div>
+          <div class="stack">
+            <div class="db-banner db-banner--good">
+              <span class="db-banner__icon" aria-hidden="true">✓</span>
+              <div class="db-banner__body">
+                <span class="db-banner__title">4 of 5 customers covered</span>
+                <span>Sushma took 3 and Meera took 1. Ops is calling the last one now.</span>
+              </div>
+            </div>
+            <div class="db-table-wrap">
+              <table class="db-table">
+                <thead><tr><th>Customer</th><th>Moved to</th></tr></thead>
+                <tbody>
+                  <tr><td>Anil R.</td><td><span class="db-badge db-badge--good">Sushma</span></td></tr>
+                  <tr><td>Kavya M.</td><td><span class="db-badge db-badge--good">Sushma</span></td></tr>
+                  <tr><td>Flat 302</td><td><span class="db-badge db-badge--good">Sushma</span></td></tr>
+                  <tr><td>Rohit B.</td><td><span class="db-badge db-badge--good">Meera</span></td></tr>
+                  <tr data-flag="critical"><td>Nisha P.<div class="db-small db-muted">Jain + no peanut</div></td>
+                      <td><span class="db-badge db-badge--critical">No safe kitchen</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="db-small db-muted">You are not paid for today's 5 meals. Your January payout is unaffected otherwise.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============================ RIDER ============================ -->
+  <div class="roleview" id="view-rider" hidden>
+    <div class="stack" style="gap:var(--space-6)">
+
+      <div class="role-head">
+        <h2>Rider</h2>
+        <p>Imran, batch 7, Koramangala. Three kitchens, nine drops, and the last four floors of Prestige Tower
+          have no signal at all.</p>
+      </div>
+
+      <section class="board">
+        <div class="board__head">
+          <h3 class="board__title">9 · The batch</h3>
+          <span class="board__ids">DL-01 · DL-02 · DL-04 · OR-03</span>
+        </div>
+        <p class="board__note">Pickups are grouped so each kitchen is visited once; drops follow. Targets are 48px tall and
+          full width — he is operating this one-handed, walking.</p>
+        <div class="frame frame--phone">
+          <div class="frame__bar">
+            <span class="db-label">Batch 7 · Koramangala</span>
+            <span class="frame__crumb">GET /riders/1/batch</span>
+          </div>
+          <div class="stack">
+            <div class="db-card">
+              <div class="row row--between">
+                <div class="db-stat"><div class="db-stat__value">9</div><div class="db-stat__note">drops · 3 kitchens</div></div>
+                <div class="db-stat" style="text-align:right">
+                  <div class="db-stat__value db-stat__value--warn">72</div>
+                  <div class="db-stat__note">minutes to 13:00</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="db-label">Pickups</div>
+            <div class="db-card" style="gap:var(--space-2)">
+              <div class="row row--between"><strong>Latha's Kitchen</strong><span class="db-badge db-badge--good">Collected</span></div>
+              <div class="db-small db-muted">8 portions · ready 11:12</div>
+            </div>
+            <div class="db-card" style="gap:var(--space-2)">
+              <div class="row row--between"><strong>Sushma's Tiffins</strong><span class="db-badge db-badge--good">Collected</span></div>
+              <div class="db-small db-muted">4 portions · ready 11:09</div>
+            </div>
+            <div class="db-card db-card--attention" style="gap:var(--space-2)">
+              <div class="row row--between"><strong>Meera's Rasoi</strong><span class="db-badge db-badge--warn">Not ready</span></div>
+              <div class="db-small db-muted">2 portions · ready-by was 11:15</div>
+              <button class="db-btn db-btn--secondary db-btn--block" type="button">Call Meera</button>
+            </div>
+
+            <hr class="sep">
+            <div class="db-label">Next drop</div>
+            <div class="db-card">
+              <div class="db-card__head">
+                <div>
+                  <strong>Anil R.</strong>
+                  <div class="db-small db-muted">4th Floor, Prestige Tower · 2 portions</div>
+                </div>
+                <span class="db-badge">Deliver by 13:00</span>
+              </div>
+              <div class="row">
+                <button class="db-btn db-btn--primary db-btn--tall" style="flex:1" type="button">Handed over</button>
+                <button class="db-btn db-btn--secondary db-btn--tall" style="flex:1" type="button">Left at reception</button>
+              </div>
+              <button class="db-btn db-btn--ghost db-btn--block" type="button">Couldn't deliver</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="board">
+        <div class="board__head">
+          <h3 class="board__title">10 · No signal</h3>
+          <span class="board__ids">DL-03 · NFR-05</span>
+        </div>
+        <p class="board__note">Marked on the device, queued locally with a client-generated id, and shown as pending sync.
+          The queue survives an app reload; re-sending it creates no duplicates. Press <em>Sync now</em>.</p>
+        <div class="frame frame--phone">
+          <div class="frame__bar">
+            <span class="db-label">Offline · basement, Prestige Tower</span>
+            <span class="frame__crumb">POST /delivery-events/sync</span>
+          </div>
+          <div class="stack">
+            <div class="db-banner db-banner--warn" id="sync-banner">
+              <span class="db-banner__icon" aria-hidden="true">⚠</span>
+              <div class="db-banner__body">
+                <span class="db-banner__title">3 updates waiting to send</span>
+                <span>They are saved on this phone. Keep going — they'll send themselves when you have signal.</span>
+              </div>
+            </div>
+            <div class="db-card" style="gap:var(--space-2)" data-queue>
+              <div class="row row--between"><strong>Anil R.</strong><span class="db-badge db-badge--pending" data-badge>Pending sync</span></div>
+              <div class="db-stamp">delivered · hand · 12:41 · 9f3c-a1</div>
+            </div>
+            <div class="db-card" style="gap:var(--space-2)" data-queue>
+              <div class="row row--between"><strong>Kavya M.</strong><span class="db-badge db-badge--pending" data-badge>Pending sync</span></div>
+              <div class="db-stamp">delivered · reception · 12:46 · 9f3c-a2</div>
+            </div>
+            <div class="db-card" style="gap:var(--space-2)" data-queue>
+              <div class="row row--between"><strong>Flat 302</strong><span class="db-badge db-badge--pending" data-badge>Pending sync</span></div>
+              <div class="db-stamp">delivered · hand · 12:52 · 9f3c-a3</div>
+            </div>
+            <button class="db-btn db-btn--primary db-btn--tall db-btn--block" type="button" id="sync-btn">Sync now</button>
+            <span class="db-small db-muted" style="text-align:center" id="sync-hint">Sending twice is safe — nothing will be counted twice.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============================ OPS ============================ -->
+  <div class="roleview" id="view-ops" hidden>
+    <div class="stack" style="gap:var(--space-6)">
+
+      <div class="role-head">
+        <h2>Ops &amp; Finance</h2>
+        <p>Rahul's team. The job is to learn about problems before the customer calls, and to make the books tally
+          to the rupee.</p>
+      </div>
+
+      <section class="board">
+        <div class="board__head">
+          <h3 class="board__title">11 · Exceptions feed</h3>
+          <span class="board__ids">OP-01 · OP-02 · RP-05</span>
+        </div>
+        <p class="board__note">Half of these are things that <em>happened</em>; half are things that failed to happen, found by
+          detectors running against the demo clock. Each carries the affected people and a suggested action, and is
+          acknowledged before it is resolved.</p>
+        <div class="frame">
+          <div class="frame__bar">
+            <span class="db-label">Live · polls every 5s</span>
+            <span class="frame__crumb">GET /ops/exceptions?state=open</span>
+          </div>
+          <div class="stack">
+            <div class="grid-3">
+              <div class="db-card"><div class="db-label">Open</div>
+                <div class="db-stat"><div class="db-stat__value db-stat__value--critical">4</div><div class="db-stat__note">2 need a call now</div></div></div>
+              <div class="db-card"><div class="db-label">Orders today</div>
+                <div class="db-stat"><div class="db-stat__value">48</div><div class="db-stat__note">41 delivered · 5 out · 2 overdue</div></div></div>
+              <div class="db-card"><div class="db-label">Books</div>
+                <div class="db-stat"><div class="db-stat__value db-stat__value--good">₹0.00</div><div class="db-stat__note">debits less credits</div></div></div>
+            </div>
+
+            <div class="db-card db-card--alert">
+              <div class="db-card__head">
+                <div>
+                  <div class="db-label">No safe replacement</div>
+                  <div style="font-weight:600">Nisha P. · order 418 · Jain, no peanut</div>
+                </div>
+                <span class="db-badge db-badge--critical">Open · 11:31</span>
+              </div>
+              <div class="db-small db-muted">Latha cancelled. Sushma is full, Meera's Thursday menu has peanut. No safe kitchen in Koramangala.</div>
+              <div class="db-small"><strong>Suggested:</strong> call Nisha and offer refund or credit.</div>
+              <div class="row">
+                <button class="db-btn db-btn--secondary db-btn--sm" type="button">Acknowledge</button>
+                <button class="db-btn db-btn--primary db-btn--sm" type="button">Resolve</button>
+              </div>
+            </div>
+
+            <div class="db-card db-card--alert">
+              <div class="db-card__head">
+                <div>
+                  <div class="db-label">Delivery overdue</div>
+                  <div style="font-weight:600">Order 431 · Rohit B. · batch 9, Whitefield</div>
+                </div>
+                <span class="db-badge db-badge--critical">Open · 13:04</span>
+              </div>
+              <dl class="db-evidence">
+                <dt>deliver by</dt><dd>13:00</dd>
+                <dt>picked up</dt><dd>11:58</dd>
+                <dt>delivered</dt><dd data-breach="true">not yet</dd>
+              </dl>
+              <div class="db-small"><strong>Suggested:</strong> call the rider; pre-empt Rohit with an apology and credit.</div>
+              <div class="row">
+                <button class="db-btn db-btn--secondary db-btn--sm" type="button">Acknowledge</button>
+                <button class="db-btn db-btn--primary db-btn--sm" type="button">Resolve</button>
+              </div>
+            </div>
+
+            <div class="db-card db-card--attention">
+              <div class="db-card__head">
+                <div>
+                  <div class="db-label">Rider events pending sync</div>
+                  <div style="font-weight:600">Imran · batch 7 · nothing received for 24 min</div>
+                </div>
+                <span class="db-badge db-badge--warn">Acknowledged by Rahul</span>
+              </div>
+              <div class="db-small db-muted">6 drops still open on the server. Attribution will be undetermined until he syncs.</div>
+              <div class="db-small"><strong>Suggested:</strong> call Imran to confirm the deliveries by phone.</div>
+              <div class="row"><button class="db-btn db-btn--primary db-btn--sm" type="button">Resolve</button></div>
+            </div>
+
+            <div class="db-card db-card--attention">
+              <div class="db-card__head">
+                <div>
+                  <div class="db-label">Cook near capacity</div>
+                  <div style="font-weight:600">Latha's Kitchen · 10 of 10 portions, Thursday</div>
+                </div>
+                <span class="db-badge db-badge--warn">Open · 09:02</span>
+              </div>
+              <div class="db-small"><strong>Suggested:</strong> stop offering Latha to new subscribers, or ask her to raise capacity.</div>
+              <div class="row">
+                <button class="db-btn db-btn--secondary db-btn--sm" type="button">Acknowledge</button>
+                <button class="db-btn db-btn--primary db-btn--sm" type="button">Resolve</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="board">
+        <div class="board__head">
+          <h3 class="board__title">12 · Reconciliation and payouts</h3>
+          <span class="board__ids">LG-02 · LG-05 · LG-06 · POL-12 · POL-17</span>
+        </div>
+        <p class="board__note">Debits and credits are separate columns — a single signed figure would hide the thing that is
+          supposed to balance. The payout pays out the cook-payable balance, so the deduction cannot be forgotten.</p>
+        <div class="frame">
+          <div class="frame__bar">
+            <span class="db-label">Week of 8–14 December · pay on Mon 15</span>
+            <span class="frame__crumb">GET /ledger/reconciliation</span>
+          </div>
+          <div class="stack">
+            <div class="db-banner db-banner--good">
+              <span class="db-banner__icon" aria-hidden="true">✓</span>
+              <div class="db-banner__body">
+                <span class="db-banner__title">Balanced — 1,284 entries, no discrepancy</span>
+                <span>Advance held ₹1,86,400 + movements = closing ₹1,42,900. Every transaction's debits equal its credits.</span>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="db-table-wrap">
+                <table class="db-table">
+                  <thead><tr><th>Account</th><th class="db-num">Debit</th><th class="db-num">Credit</th></tr></thead>
+                  <tbody>
+                    <tr><td>Customer advance</td><td class="db-num">₹43,500.00</td><td class="db-num">₹0.00</td></tr>
+                    <tr><td>Cook payable</td><td class="db-num">₹250.00</td><td class="db-num">₹36,975.00</td></tr>
+                    <tr><td>Commission revenue</td><td class="db-num">₹0.00</td><td class="db-num">₹6,525.00</td></tr>
+                    <tr><td>Customer credit</td><td class="db-num">₹0.00</td><td class="db-num">₹275.00</td></tr>
+                    <tr><td>Platform absorbed</td><td class="db-num">₹25.00</td><td class="db-num">₹0.00</td></tr>
+                    <tr><td>Refunds paid</td><td class="db-num">₹300.00</td><td class="db-num">₹300.00</td></tr>
+                    <tr style="font-weight:600"><td>Total</td><td class="db-num">₹44,075.00</td><td class="db-num">₹44,075.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="db-card">
+                <div class="db-card__head">
+                  <div>
+                    <div class="db-label">Payout · Latha's Kitchen</div>
+                    <div class="db-small db-muted">40 meals delivered or forfeited</div>
+                  </div>
+                  <span class="db-badge db-badge--good">Generated</span>
+                </div>
+                <div class="db-table-wrap" style="border:0">
+                  <table class="db-table">
+                    <tbody>
+                      <tr><td>40 meals at ₹100</td><td class="db-num">₹4,000.00</td></tr>
+                      <tr><td>Dabba commission, 15%</td><td class="db-num">−₹600.00</td></tr>
+                      <tr data-flag="warn"><td>Kitchen fault, order 412<div class="db-small db-muted">ready 11:40 against 11:15</div></td>
+                          <td class="db-num">−₹25.00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="row row--between">
+                  <span class="db-label">Paying Monday</span>
+                  <span class="db-figure" style="font-size:24px">₹3,375.00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="db-card">
+                <div class="db-label">Holiday calendar</div>
+                <div class="row" style="gap:6px">
+                  <span class="db-chip">25 Dec · Christmas</span>
+                  <span class="db-chip">26 Jan · Republic Day</span>
+                </div>
+                <div class="db-small db-muted">Holidays are not working days, so they are never charged and never generate orders.</div>
+                <button class="db-btn db-btn--secondary db-btn--sm" style="align-self:flex-start" type="button">Add a holiday</button>
+              </div>
+              <div class="db-card">
+                <div class="db-label">Demo clock</div>
+                <div class="row row--between">
+                  <span class="db-figure" style="font-size:20px">Wed 17 Dec, 11:48</span>
+                  <span class="db-badge db-badge--warn">Fixed</span>
+                </div>
+                <div class="row">
+                  <button class="db-btn db-btn--secondary db-btn--sm" type="button">+1 hour</button>
+                  <button class="db-btn db-btn--secondary db-btn--sm" type="button">Next day</button>
+                  <button class="db-btn db-btn--ghost db-btn--sm" type="button">Back to live</button>
+                </div>
+                <div class="db-small db-muted">Every cutoff, promise and detector reads this clock, so a whole day can be
+                  exercised in a few minutes.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script>
+  // Role switching
+  var views = {
+    customer: document.getElementById('view-customer'),
+    cook: document.getElementById('view-cook'),
+    rider: document.getElementById('view-rider'),
+    ops: document.getElementById('view-ops')
+  };
+  document.querySelectorAll('.db-roles__tab').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var role = tab.dataset.role;
+      document.querySelectorAll('.db-roles__tab').forEach(function (t) {
+        t.setAttribute('aria-pressed', String(t === tab));
+      });
+      Object.keys(views).forEach(function (k) { views[k].hidden = (k !== role); });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // Early-skip choice
+  document.querySelectorAll('#skip-choice .db-choice__opt').forEach(function (opt) {
+    opt.addEventListener('click', function () {
+      document.querySelectorAll('#skip-choice .db-choice__opt').forEach(function (o) {
+        o.dataset.selected = String(o === opt);
+      });
+    });
+  });
+
+  // Rider sync — idempotent on a second press
+  var synced = false;
+  var syncBtn = document.getElementById('sync-btn');
+  if (syncBtn) {
+    syncBtn.addEventListener('click', function () {
+      var badges = document.querySelectorAll('[data-badge]');
+      var banner = document.getElementById('sync-banner');
+      var hint = document.getElementById('sync-hint');
+      if (!synced) {
+        badges.forEach(function (b) {
+          b.className = 'db-badge db-badge--good';
+          b.textContent = 'Synced';
+        });
+        banner.className = 'db-banner db-banner--good';
+        banner.querySelector('.db-banner__title').textContent = '3 updates synced';
+        banner.querySelector('.db-banner__body span:last-child').textContent =
+          'All three reached the server once. Nothing else is waiting.';
+        hint.textContent = 'Press again — the server has already applied these, so nothing changes.';
+        synced = true;
+      } else {
+        hint.textContent = '3 replayed, 0 applied. No duplicates.';
+      }
+    });
+  }
+</script>
