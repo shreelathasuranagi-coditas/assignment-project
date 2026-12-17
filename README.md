@@ -5,10 +5,10 @@ Dabba connects **home cooks** with **subscribers** who want home-style lunch eve
 > **The promise:** a subscriber is guaranteed lunch every working day.
 > **The principle:** a customer pays only for what they actually get.
 
-This repository is the **documentation deliverable** for that product — the artefacts produced by walking a discovery transcript through Spec Driven Development. There is no application code here: the pipeline stops at design.
+This repository is the **documentation deliverable** for that product — the artefacts produced by walking a discovery transcript through Spec Driven Development. There is no application code here: the pipeline stops at the plan.
 
 ```
-Requirements ✔ → Specifications ✔ → Design ✔ → Plan → Tasks → Implement
+Requirements ✔ → Specifications ✔ → Design ✔ → Plan ✔ → Tasks → Implement
 ```
 
 ## Repository layout
@@ -19,6 +19,7 @@ Requirements ✔ → Specifications ✔ → Design ✔ → Plan → Tasks → Im
 | [`conversations/`](conversations) | Raw transcripts of the two working sessions the artefacts came out of — the brainstorm, and the specifications pass |
 | [`specifications/`](specifications) | One folder per module, each with a `*-spec.md` and a `*-test-cases.md` |
 | [`designs/`](designs) | The design pass — see [`designs/README.md`](designs/README.md) for its own index, traceability matrix and design-decision register |
+| [`plans/`](plans) | The plan pass — one implementation plan per module; see [`plans/README.md`](plans/README.md) for the build order, the shared foundations and the rules each plan protects |
 
 ## The eleven modules
 
@@ -45,6 +46,7 @@ Requirement IDs are stable and carry their module prefix through every layer, so
 3. **[`designs/README.md`](designs/README.md)** — the five decisions everything else follows from, the requirement → design traceability table, and the twelve design decisions (DD-xx) the requirements were silent on.
 4. **[`designs/architecture.md`](designs/architecture.md)**, **[`data-model.md`](designs/data-model.md)**, **[`api-contract.md`](designs/api-contract.md)** — the cross-cutting design.
 5. **[`designs/ui/dabba-mock-screens.html`](designs/ui/dabba-mock-screens.html)** — twelve mock screens across the four role views; open it in a browser.
+6. **[`plans/README.md`](plans/README.md)** — the build order and the shared foundations, then the plan for whichever module you are about to build.
 
 ## Intended delivery shape
 

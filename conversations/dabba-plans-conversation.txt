@@ -1,0 +1,157 @@
+DABBA - IMPLEMENTATION PLANS CONVERSATION
+Saved: 2026-12-17
+Contents: readable dialogue only (user messages and assistant replies, including refined prompts). Tool calls, subagent dispatch details, and background task-notification system messages are omitted; multi-agent progress updates are condensed into a single completion summary per batch.
+
+==============================================================
+USER (turn 1)
+==============================================================
+Refer @requirements.md and @specifications\ and create plans for each feature that needs to be built in a seperate plans folder in this repo
+
+==============================================================
+ASSISTANT (turn 1)
+==============================================================
+## Refined prompt
+
+Goal: Create a new top-level `plans/` folder in this repository containing one implementation plan per feature module, derived from `requirements.md` and the eleven module specs in `specifications/`.
+
+Context (verified):
+- The repo (`C:\Users\shreelatha.suranagi_\Desktop\AI-Practitioner\Assignment`, branch `main`, clean) is a documentation-only deliverable - no application code. `README.md` states the pipeline as `Requirements -> Specifications -> Design -> Plan -> Tasks -> Implement`, so `plans/` is the next unbuilt stage.
+- `requirements.md` holds the product summary, scope (§2.2 vertical slice), 5 actors, 19 policy decisions (POL-01...POL-19), functional requirements grouped into eleven prefixed modules (§5.1-5.11), 8 NFRs, and seed data (§7).
+- `specifications/` has exactly 11 module folders, each with `<module>-spec.md` and `<module>-test-cases.md`: cook-onboarding-and-menu (CK), discovery-and-subscription (SB), skip-pause-and-redirect (SK), daily-order-generation (OR), cook-day-of-operations (CD), cook-cancellation-and-replacement (RP), delivery-and-rider (DL), faults-and-compensation (FC), ledger-payouts-and-reconciliation (LG), ops-monitoring (OP), event-log (EV).
+- `designs/` already exists with a per-module `<module>-design.md` for all 11 modules plus cross-cutting `architecture.md`, `data-model.md`, `api-contract.md`, `README.md` (traceability matrix + DD-xx decisions), and `ui/dabba-mock-screens.html`.
+- Target stack per NFR-01...NFR-08: React frontend; FastAPI + SQLModel + SQLite backend; OpenAPI-generated frontend types; mock role switcher; polling not websockets; idempotent rider endpoints; server-side enforcement of capacity/ledger/allergen safety; one-hour build target.
+- Existing convention: one folder per module, kebab-case folder name, files prefixed with the same module name. Module ID prefixes are stable across requirements -> spec -> test cases -> design.
+
+Requirements (from your request only):
+- Create a `plans/` folder at the repository root.
+- Write a separate plan for each feature that needs to be built - i.e. one plan per module, all eleven.
+- Each plan must be grounded in `requirements.md` and that module's files in `specifications/`.
+
+Technical constraints:
+- Follow the existing repo convention: `plans/<module>/<module>-plan.md`, matching the exact kebab-case folder names already used under `specifications/` and `designs/`.
+- Markdown only; no application code is written in this task (the repo stops before Implement).
+- Preserve requirement ID traceability - each plan references the CK-/SB-/SK-/OR-/CD-/RP-/DL-/FC-/LG-/OP-/EV-xx IDs and the POL-xx decisions it implements, exactly as the spec and design layers do.
+- Plans must stay consistent with the already-decided design (`designs/data-model.md`, `designs/api-contract.md`, `designs/architecture.md`, and the per-module design docs) rather than re-deciding architecture.
+- Plans must stay within the stated stack and NFRs above, and within the §2.2 vertical slice - items in §2.3 "Later" and §2.4 "Out of scope" are not planned as build work.
+- Do not modify `requirements.md`, `specifications/`, `designs/`, or `conversations/`.
+
+Open questions:
+1. Should I also add a `plans/README.md` index (mirroring `designs/README.md`) and a pointer row in the root `README.md` table - or leave both untouched and only add the eleven plan files?
+2. Should each plan stop at the plan level (approach, build order, modules/files to create, dependencies, risks, verification against the module's test cases), or also include the Tasks breakdown (small ordered numbered tasks) that `requirements.md` §9 names as a separate later stage?
+
+> Reply yes to run this prompt, or tell me what to change.
+
+==============================================================
+USER (turn 2)
+==============================================================
+yes. No need of tasks, I'm planning to create a seperate tasks.md for this
+
+==============================================================
+ASSISTANT (turn 2)
+==============================================================
+[Read the cross-cutting design documents (architecture, data model, API contract, designs README) and all eleven per-module design documents, then confirmed the test-case ID ranges in each `specifications/<module>/<module>-test-cases.md`.]
+
+[Created the `plans/` folder with eleven module sub-folders, and wrote the first three plans by hand - `plans/event-log/event-log-plan.md`, `plans/ledger-payouts-and-reconciliation/ledger-payouts-and-reconciliation-plan.md` and `plans/cook-onboarding-and-menu/cook-onboarding-and-menu-plan.md` - establishing the nine-section template the rest would follow.]
+
+==============================================================
+USER (turn 3, sent mid-turn)
+==============================================================
+use subagents bro
+
+==============================================================
+ASSISTANT (turn 3)
+==============================================================
+Good call - fanning the remaining eight out in parallel.
+
+[Dispatched eight subagents in parallel, one per remaining module (SB, SK, OR, CD, RP, DL, FC, OP). Each was given the exact source files to read - the relevant `requirements.md` section, the module's spec and test cases, its design document, the cross-cutting designs, and the two hand-written plans as the template - plus the module's settled design decisions to restate rather than re-derive, and a hard rule to add no new requirement, feature, policy or decision. All eight completed successfully.]
+
+All eleven plans are written, one per feature module, in `plans/<module>/<module>-plan.md`:
+
+  1  Event log (EV)                            EV-TC-01...10
+  2  Ledger, payouts, reconciliation (LG)      LG-TC-01...12
+  3  Cook onboarding and menu (CK)             CK-TC-01...07
+  4  Discovery and subscription (SB)           SB-TC-01...14
+  5  Skip, pause and redirect (SK)             SK-TC-01...13
+  6  Daily order generation (OR)               OR-TC-01...10
+  7  Cook day-of operations (CD)               CD-TC-01...09
+  8  Cook cancellation and replacement (RP)    RP-TC-01...12
+  9  Delivery and rider (DL)                   DL-TC-01...11
+ 10  Faults and compensation (FC)              FC-TC-01...18
+ 11  Ops monitoring (OP)                       OP-TC-01...19
+
+Each follows one shape: scope (built here / not built here) -> dependencies -> artefacts with file paths -> ordered build sequence -> interfaces, events and ledger postings -> verification mapped to the module's TC ids -> risks -> done-when checklist -> ID traceability. Build positions follow the data dependencies `designs/README.md` §7 proposes, with EV and LG first as leaf services.
+
+Nothing new was decided: where the design had already settled something (DD-01 replacement surplus, DD-02 unresolved orders, DD-03 commission reversal, DD-05/06/07 Ops behaviour, DD-09 no accept endpoint, DD-11/12), the plans cite it as registered rather than re-deriving it. I verified every TC range against the actual test-case files, and the folder is untracked - nothing committed.
+
+Two things left for you to decide:
+
+1. The index. You didn't answer whether you want a `plans/README.md` (mirroring `designs/README.md`, with the module table and build order) and a `plans/` row in the root README table. I left both untouched - say the word and I'll add them.
+2. A gap worth naming. The plans all assume shared foundations that belong to no single feature: the FastAPI skeleton and layering from `architecture.md` §7, `clock.py`, `config.py`, the pure domain functions (`working_days()`, `is_safe()`, `classify()`, `money.py`, `attribution.py`), and `seed.py`. Each plan lists them as prerequisites, but none owns them. That's probably a step-0 entry in your `tasks.md` rather than a twelfth plan - your call.
+
+==============================================================
+USER (turn 4)
+==============================================================
+yes add the README index and root README row
+
+==============================================================
+ASSISTANT (turn 4)
+==============================================================
+Done.
+
+`plans/README.md` - index in the same shape as `designs/README.md`: the nine-section anatomy of a plan, the build-order table with all eleven modules and their spec-case ranges, why that order (EV and LG first as leaf services, CK before SB/OR, OP last), the shared foundations that belong to no module, a table of the six single-implementation rules with their owning module, the §2.2 scope boundary, and `tasks.md` as the next step. All internal links verified to resolve.
+
+Root `README.md` - three edits:
+- new `plans/` row in the repository-layout table;
+- pipeline line now reads `Requirements -> Specifications -> Design -> Plan (done) -> Tasks -> Implement`, and the sentence above it says the pipeline stops at the plan rather than at design;
+- a step 6 in the reading order pointing at `plans/README.md`.
+
+Working tree: `README.md` modified, `plans/` untracked - nothing committed.
+
+==============================================================
+USER (turn 5)
+==============================================================
+save this conversation to conversations. And push all these changes to git
+
+==============================================================
+ASSISTANT (turn 5)
+==============================================================
+## Refined prompt
+
+Goal: Write this session's dialogue to `conversations/dabba-plans-conversation.txt` in the same format as the two existing conversation files, then commit the plan-phase work and push it to `origin/main`.
+
+Context (verified):
+- `conversations/` holds two files - `dabba-brainstorm-conversation.txt` and `dabba-specifications-conversation.txt` - both plain `.txt`, named `dabba-<phase>-conversation.txt`.
+- Their format: an ALL-CAPS title line, a `Saved: <date>` line, a `Contents:` line stating that only readable dialogue is kept (tool calls, system messages, subagent dispatch details and background task-notifications omitted), then alternating blocks delimited by a line of `=` characters with headers `USER (turn N)` and `ASSISTANT (turn N)`. Refined prompts are included as part of the assistant's replies.
+- Working tree: `README.md` modified; `plans/` untracked (11 module plans + `plans/README.md`). Nothing else changed.
+- Branch `main`, tracking `origin/main`, remote `https://github.com/shreelathasuranagi-coditas/assignment-project.git`.
+- Commit convention in this repo: one commit per SDD phase, committed directly on `main` - `Phase 1: brainstorm conversation and requirements`, `Phase 2: feature specifications and test cases`, `Phase 3: system design and UI mock screens`, plus `Add repository README`. Each phase commit bundled that phase's conversation file with its artefacts.
+- Today's date is 2026-12-17.
+
+Requirements (from your request only):
+- Save this conversation into `conversations/`.
+- Push all these changes to git.
+
+Technical constraints:
+- New file `conversations/dabba-plans-conversation.txt`, matching the existing files' title/`Saved:`/`Contents:` header and `=`-delimited `USER (turn N)` / `ASSISTANT (turn N)` block structure.
+- User messages reproduced verbatim; assistant turns are the replies as given, including the refined prompts; tool calls, subagent dispatch and task-notification system messages omitted, consistent with the `Contents:` note in both existing files.
+- One commit on `main` following the phase convention (`Phase 4: ...`), covering `plans/`, the modified `README.md` and the new conversation file; then `git push` to `origin main`.
+- Commit message ends with the attribution line this session requires.
+- Do not modify `requirements.md`, `specifications/`, `designs/`, or the two existing conversation files.
+
+Assumptions I will proceed under unless you say otherwise:
+- Commit straight to `main` and push there, as all four previous commits did - no feature branch, no PR.
+- The transcript covers this session from its first message through the save-and-push request itself.
+
+Open questions: None.
+
+> Reply yes to run this prompt, or tell me what to change.
+
+==============================================================
+USER (turn 6)
+==============================================================
+yes
+
+==============================================================
+ASSISTANT (turn 6)
+==============================================================
+[Wrote this file, then committed `plans/`, the modified `README.md` and this conversation as "Phase 4: implementation plans" on `main` and pushed to `origin/main`.]
